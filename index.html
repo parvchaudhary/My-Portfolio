@@ -3,181 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal portfolio of Chaudhary Parv, a Diploma Engineering student learning web development.">
-  <title>Chaudhary Parv | Portfolio</title>
-
-  <!-- Font from Google Fonts (needs internet). If it can't load, the browser uses a normal system font. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
-
-  <!-- Link to the CSS file -->
+  <title>Parv Chaudhary - Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ===== HEADER AND NAVIGATION ===== -->
-  <!-- Each link jumps to the section with the matching id (for example href="#about" goes to id="about") -->
-  <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="logo" href="#home">Parv Chaudhary</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#what-i-do">What I do</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+  <nav>
+    <div class="nav-box">
+      <span class="logo">Parv Chaudhary</span>
+      <div class="links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="container hero">
+      <div class="hero-text">
+        <p class="label">Welcome to My Portfolio</p>
+        <h1>Parv Chaudhary</h1>
+        <p>Hello! I am Parv Chaudhary, a Diploma Computer Engineering student currently studying in the 5th semester at Butler Polytechnic Institute under Gujarat Technological University. I am interested in technology, computer hardware and website development.</p>
+        <p class="badge">Vadodara, Gujarat, India</p>
+      </div>
+      <!-- To use your photo, replace this div with: <img class="photo" src="photo.jpg" alt="Parv Chaudhary"> -->
+      <div><img class="photo" src="WhatsApp Image 2026-11-02 at 12.17.02 PM.jpeg" alt="Parv Chaudhary"></div>
+    </div>
   </header>
 
-  <main>
-
-    <!-- ===== HOME / HERO SECTION ===== -->
-    <section id="home" class="hero">
-      <div class="container">
-        <p class="hero-intro">Hello, I am</p>
-        <h1>Chaudhary Parv</h1>
-        <p class="hero-text">
-          Diploma Engineering student from Vadodara, learning web development
-          with HTML and CSS.
-        </p>
-        <div class="hero-buttons">
-          <a class="button button-light" href="#projects">View my projects</a>
-          <a class="button button-outline" href="#contact">Contact me</a>
-        </div>
+  <section id="about" class="container">
+    <h2>About Me</h2>
+    <div class="grid-2 wide-left">
+      <div class="card">
+        <p>My name is Parv Chaudhary. I am currently pursuing a Diploma in Computer Engineering at Butler Polytechnic Institute, affiliated with Gujarat Technological University. I have an interest in technology, website development and computer hardware. I enjoy exploring new technologies, learning about computers and developing websites with the assistance of AI tools.</p>
       </div>
-    </section>
-
-    <!-- ===== ABOUT SECTION ===== -->
-    <section id="about" class="section">
-      <div class="container">
-        <h2>About me</h2>
-        <div class="about-layout">
-
-          <div class="about-text">
-            <p>
-              Hello! I am a Diploma Engineering student with an interest in
-              website design and development.
-            </p>
-            <p>
-              I have learned the basics of HTML and CSS, and I enjoy creating
-              websites with the help of AI tools. I am currently exploring web
-              development and improving my skills by building websites.
-            </p>
-          </div>
-
-          <!-- Quick facts, written as a description list (term + value) -->
-          <dl class="facts">
-            <div>
-              <dt>Age</dt>
-              <dd>18</dd>
-            </div>
-            <div>
-              <dt>Location</dt>
-              <dd>Vadodara</dd>
-            </div>
-            <div>
-              <dt>Education</dt>
-              <dd>Diploma Engineering student</dd>
-            </div>
-            <div>
-              <dt>University</dt>
-              <dd>Gujarat Technological University (GTU)</dd>
-            </div>
-            <div>
-              <dt>Current interest</dt>
-              <dd>Web development</dd>
-            </div>
-          </dl>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SKILLS SECTION ===== -->
-    <section id="skills" class="section section-tint">
-      <div class="container">
-        <h2>My skills</h2>
-        <p class="section-note">The basics I have learned so far.</p>
-        <div class="skills-grid">
-          <div class="skill">HTML</div>
-          <div class="skill">CSS</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== WHAT I DO SECTION ===== -->
-    <section id="what-i-do" class="section">
-      <div class="container">
-        <h2>What I do</h2>
-        <ul class="do-list">
-          <li>Create websites using HTML and CSS.</li>
-          <li>Generate and build websites with AI assistance.</li>
-          <li>Explore different website designs and layouts.</li>
-          <li>Practice and improve my web development skills.</li>
+      <div class="card">
+        <h3>Quick Facts</h3>
+        <ul>
+          <li>Diploma Computer Engineering Student</li>
+          <li>5th Semester</li>
+          <li>Butler Polytechnic Institute</li>
+          <li>Gujarat Technological University (GTU)</li>
+          <li>Vadodara, Gujarat, India</li>
         </ul>
       </div>
-    </section>
-
-    <!-- ===== PROJECTS SECTION ===== -->
-    <section id="projects" class="section section-tint">
-      <div class="container">
-        <h2>My projects</h2>
-        <p class="section-note">Website projects I have built.</p>
-
-        <div class="projects-grid">
-
-          <!-- Project card 1 -->
-          <article class="card">
-            <h3>Paw Pantry</h3>
-            <p>A website project built with HTML and CSS.</p>
-          </article>
-
-          <!-- Project card 2 -->
-          <article class="card">
-            <h3>Event management</h3>
-            <p>A website project built with HTML and CSS.</p>
-          </article>
-
-          <!-- Project card 3 -->
-          <article class="card">
-            <h3>Soberlife rehab</h3>
-            <p>A website project built with HTML and CSS.</p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CONTACT SECTION ===== -->
-    <section id="contact" class="section">
-      <div class="container">
-        <h2>Contact me</h2>
-        <p class="section-note">You can reach me here.</p>
-
-        <div class="contact-grid">
-          <div class="contact-item">
-            <h3>Email</h3>
-            <p>parvchaudhary9265@gmail</p>
-          </div>
-          <div class="contact-item">
-            <h3>Phone</h3>
-            <!-- tel: lets people tap the number to call on a phone -->
-            <p><a href="tel:8488839941">8488839941</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Chaudhary Parv. Built with HTML and CSS.</p>
     </div>
-  </footer>
+  </section>
+
+  <section id="education" class="container">
+    <h2>Education</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>School Education</h3>
+        <ul>
+          <li>Urmi School</li>
+          <li>Studied there till Class 10</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Diploma Education</h3>
+        <ul>
+          <li>Institute: Butler Polytechnic Institute</li>
+          <li>University: Gujarat Technological University (GTU)</li>
+          <li>Course: Diploma in Computer Engineering</li>
+          <li>Current Status: Pursuing, 5th Semester</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="container">
+    <h2>Skills</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Programming and Web Development</h3>
+        <ul>
+          <li>HTML – Basic knowledge</li>
+          <li>CSS – Basic knowledge</li>
+          <li>JavaScript – Very basic knowledge, with little practical experience</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Technical Skills</h3>
+        <ul>
+          <li>Basic website development</li>
+          <li>Creating websites with AI assistance</li>
+          <li>Basic knowledge of computers and computer hardware</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="container">
+    <h2>Projects</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>PawPantry – Pet Food Website</h3>
+        <p>A website related to pet food. Designed to showcase pet food products.</p>
+      </div>
+      <div class="card">
+        <h3>Event Management Website</h3>
+        <p>A website related to event management. Designed to showcase event-related information.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hobbies" class="container">
+    <h2>Hobbies and Interests</h2>
+    <div class="grid-3">
+      <div class="card center">
+        <div class="icon">💻</div>
+        <h3>PC Building</h3>
+        <p>Interested in computer components and assembling PCs.</p>
+      </div>
+      <div class="card center">
+        <div class="icon">🎱</div>
+        <h3>Billiards</h3>
+        <p>Enjoy playing billiards.</p>
+      </div>
+      <div class="card center">
+        <div class="icon">🏸</div>
+        <h3>Badminton</h3>
+        <p>Enjoy playing badminton.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <h2>Contact</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Email</h3>
+        <p><a href="mailto:parvchaudhary9265@gmail.com">parvchaudhary9265@gmail.com</a></p>
+      </div>
+      <div class="card">
+        <h3>GitHub</h3>
+        <p><a href="#">Visit My GitHub Profile</a></p>
+      </div>
+    </div>
+  </section>
 
 </body>
 </html>
