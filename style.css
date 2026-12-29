@@ -1,414 +1,294 @@
-/* =========================================================
-   PORTFOLIO STYLES - Chaudhary Parv
-   Sections in this file:
-   1. Colours and basic settings
-   2. Header and navigation
-   3. Hero
-   4. General sections
-   5. About, Skills, What I do
-   6. Project cards
-   7. Contact and footer
-   8. Tablet and desktop layout
-   ========================================================= */
-
-
-/* ---------- 1. COLOURS AND BASIC SETTINGS ---------- */
-
-/* Colours are saved as variables here, so you can change them in one place */
-:root {
-  --navy: #14213d;        /* hero background, headings */
-  --blue: #2446b8;        /* links and accents */
-  --blue-light: #e6ecfa;  /* soft blue for small highlights */
-  --text: #2b3445;        /* normal text */
-  --muted: #5d6779;       /* softer text */
-  --page: #ffffff;        /* page background */
-  --tint: #f3f6fb;        /* background for alternate sections */
-  --line: #dde3ee;        /* thin borders */
-}
-
-/* Makes width and padding easier to work with */
-* {
-  box-sizing: border-box;
-}
-
-/* Smooth scrolling when anchor links are clicked */
+/* ---------- Basic setup ----------
+   Changes the whole page:
+   - html: makes clicking a navbar link scroll smoothly
+   - body: page background (light grey-blue), text colour, font, line spacing
+   - a: colour of all links (blue)
+   - h1, h2, h3: colour of all headings (navy blue) and the gap below them
+*/
 html {
   scroll-behavior: smooth;
 }
 
-/* Turn off smooth scrolling for people who prefer less motion */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 body {
   margin: 0;
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  font-size: 1rem;
+  font-family: Arial, sans-serif;
+  background-color: #f7f9fc;
+  color: #334155;
   line-height: 1.7;
-  color: var(--text);
-  background: var(--page);
-}
-
-h1, h2, h3 {
-  margin: 0;
-  color: var(--navy);
-  line-height: 1.2;
-}
-
-p {
-  margin: 0 0 1rem;
 }
 
 a {
-  color: var(--blue);
+  color: #1d4ed8;
 }
 
-/* Shows a clear outline when using the keyboard (Tab key) */
-a:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 3px;
-  border-radius: 4px;
+h1, h2, h3 {
+  color: #0f2a5c;
+  margin: 0 0 10px 0;
 }
 
-/* Keeps content in the middle with space on the sides */
-.container {
-  width: 100%;
-  max-width: 62rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
-
-
-/* ---------- 2. HEADER AND NAVIGATION ---------- */
-
-.site-header {
-  position: sticky;   /* stays at the top while scrolling */
+/* ---------- Navbar ----------
+   Changes the top menu bar:
+   - nav: white background, bottom border, shadow, stays at top while scrolling
+   - .nav-box: centres the navbar content and puts the name on the left, links on the right
+   - .logo: my name text in the navbar (bold, navy)
+   - .links a: size, colour and spacing of each menu link
+   - .links a:hover: light blue background when the mouse is over a link
+*/
+nav {
+  background-color: white;
+  border-bottom: 1px solid #dbe4f0;
+  box-shadow: 0 2px 8px rgba(15, 42, 92, 0.08);
+  position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--page);
-  border-bottom: 1px solid var(--line);
 }
 
-.nav {
+.nav-box {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 12px 20px;
   display: flex;
-  flex-wrap: wrap;            /* links move to the next line on small screens */
-  align-items: center;
   justify-content: space-between;
-  gap: 0.25rem 1.5rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  align-items: center;
 }
 
 .logo {
-  font-weight: 800;
-  font-size: 1.1rem;
-  color: var(--navy);
+  font-weight: bold;
+  font-size: 18px;
+  color: #0f2a5c;
+}
+
+.links a {
   text-decoration: none;
+  color: #334155;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 15px;
 }
 
-.nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.links a:hover {
+  background-color: #e0eaff;
+  color: #1d4ed8;
 }
 
-.nav-links a {
-  color: var(--muted);
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-decoration: none;
+/* ---------- Page layout ----------
+   Changes the width and spacing of every section:
+   - .container: limits width to 1000px, centres it, adds space around each section
+     (scroll-margin-top stops the sticky navbar from covering the heading)
+   - h2: size of section headings
+   - h2::after: the small blue line under each section heading
+*/
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 50px 20px 10px 20px;
+  scroll-margin-top: 60px;
 }
 
-.nav-links a:hover {
-  color: var(--blue);
+h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
 }
 
+h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 4px;
+  background-color: #2563eb;
+  border-radius: 2px;
+  margin-top: 6px;
+}
 
-/* ---------- 3. HERO ---------- */
+/* ---------- Hero section ----------
+   Changes the top (Home) area:
+   - #home: light blue background strip behind the Home section
+   - .hero: puts the text on the left and photo on the right, with spacing
+   - .hero-text: lets the text take the remaining space
+   - .label: small blue "Welcome to My Portfolio" text
+   - .hero h1: size of my name
+   - .badge: white rounded box showing my location
+   - .photo: round profile photo placeholder (size, blue border, shadow)
+   - object-fit: cover; – Fills the square photo area without stretching or distorting your photograph.
+    Some parts of the original image will be cropped.
+     object-position: center 40%; – Adjusts which part of the photograph remains visible. 
+     This helps position your face nicely within the circular frame.
+*/
+#home {
+  background-color: #eaf1ff;
+  border-bottom: 1px solid #dbe4f0;
+  scroll-margin-top: 60px;
+}
 
 .hero {
-  background: var(--navy);
-  color: #ffffff;
-  padding: 4.5rem 0 5rem;
-}
-
-.hero-intro {
-  margin-bottom: 0.5rem;
-  color: #b9c6e6;
-  font-size: 1.1rem;
-}
-
-.hero h1 {
-  color: #ffffff;
-  font-size: 2.6rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: 70px;
+  padding-bottom: 70px;
 }
 
 .hero-text {
-  max-width: 34rem;
-  margin: 1.25rem 0 2rem;
-  color: #dbe3f5;
-  font-size: 1.15rem;
+  flex: 1;
 }
 
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+.label {
+  color: #2563eb;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 14px;
+  margin: 0;
 }
 
-/* Buttons */
-.button {
+.hero h1 {
+  font-size: 46px;
+}
+
+.badge {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.button-light {
-  background: #ffffff;
-  color: var(--navy);
-}
-
-.button-light:hover {
-  background: var(--blue-light);
-}
-
-.button-outline {
-  border: 2px solid #ffffff;
-  color: #ffffff;
-}
-
-.button-outline:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-/* Outline colour that is visible on the dark hero background */
-.hero a:focus-visible {
-  outline-color: #ffffff;
+  background-color: white;
+  border: 1px solid #c7d7f0;
+  border-radius: 20px;
+  padding: 4px 16px;
+  font-size: 14px;
+  color: #0f2a5c;
 }
 
 
-/* ---------- 4. GENERAL SECTIONS ---------- */
-
-.section {
-  padding: 4rem 0;
-  scroll-margin-top: 4rem;   /* stops the sticky header covering section titles */
-}
-
-/* Alternate background colour to separate sections */
-.section-tint {
-  background: var(--tint);
-}
-
-.section h2 {
-  margin-bottom: 1rem;
-  font-size: 1.9rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
-.section-note {
-  margin-bottom: 2rem;
-  color: var(--muted);
+.photo {
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    object-position: center 40%;
+    border-radius: 50%;
+    background-color: white;
+    border: 6px solid #2563eb;
+    box-shadow: 0 6px 18px rgba(15, 42, 92, 0.2);
+    flex-shrink: 0;
+    display: block;
 }
 
 
-/* ---------- 5. ABOUT, SKILLS, WHAT I DO ---------- */
-
-.about-layout {
+/* ---------- Grids (columns) ----------
+   Changes how cards are arranged side by side:
+   - .grid-2: two equal columns (Education, Skills, Projects, Contact)
+   - .grid-2.wide-left: two columns where the left one is wider (About Me)
+   - .grid-3: three equal columns (Hobbies)
+*/
+.grid-2 {
   display: grid;
-  gap: 2rem;
-  margin-top: 1.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
-.about-text {
-  max-width: 38rem;   /* keeps lines easy to read */
+.grid-2.wide-left {
+  grid-template-columns: 2fr 1fr;
 }
 
-/* Quick facts box */
-.facts {
-  margin: 0;
-  padding: 1.25rem 1.5rem;
-  background: var(--tint);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-.facts div {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.facts div:first-child {
-  padding-top: 0;
-}
-
-.facts div:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.facts dt {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.facts dd {
-  margin: 0;
-  color: var(--navy);
-  font-weight: 700;
-}
-
-/* Skills */
-.skills-grid {
+.grid-3 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  max-width: 28rem;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
 }
 
-.skill {
-  padding: 1.5rem 1rem;
-  background: var(--page);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--navy);
-  font-size: 1.4rem;
-  font-weight: 800;
-  text-align: center;
-}
-
-/* What I do list */
-.do-list {
-  max-width: 38rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.do-list li {
-  padding: 1rem 0 1rem 1.25rem;
-  border-bottom: 1px solid var(--line);
-  border-left: 4px solid var(--blue);
-  margin-bottom: 0.75rem;
-  background: var(--tint);
-  border-radius: 0 8px 8px 0;
-  border-bottom: none;
-}
-
-
-/* ---------- 6. PROJECT CARDS ---------- */
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: 1fr;   /* one column on mobile */
-  gap: 1.25rem;
-}
-
+/* ---------- Cards ----------
+   Changes the look of every white box:
+   - .card: white background, border, blue top line, rounded corners, shadow, inner spacing
+   - .card:hover: blue border and bigger shadow when the mouse is over a card
+   - .card p, ul, li: removes extra gaps and sets spacing of text and lists inside cards
+*/
 .card {
-  padding: 1.5rem;
-  background: var(--page);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--blue);
+  background-color: white;
+  border: 1px solid #dbe4f0;
+  border-top: 4px solid #2563eb;
   border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 3px 10px rgba(15, 42, 92, 0.08);
 }
 
-.card h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.25rem;
+.card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
 }
 
 .card p {
   margin: 0;
-  color: var(--muted);
 }
 
-
-/* ---------- 7. CONTACT AND FOOTER ---------- */
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-.contact-item {
-  padding: 1.25rem 1.5rem;
-  background: var(--tint);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-.contact-item h3 {
-  margin-bottom: 0.25rem;
-  font-size: 1rem;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.contact-item p {
+.card ul {
   margin: 0;
-  color: var(--navy);
-  font-size: 1.1rem;
-  font-weight: 700;
-  overflow-wrap: anywhere;   /* stops long email text going off the screen */
+  padding-left: 20px;
 }
 
-.site-footer {
-  padding: 1.5rem 0;
-  background: var(--navy);
-  color: #b9c6e6;
-  font-size: 0.9rem;
+.card li {
+  margin-bottom: 6px;
+}
+
+/* ---------- Hobbies ----------
+   Changes only the Hobbies cards:
+   - .center: centres the text inside the card
+   - .icon: the emoji icon, shown inside a light blue circle
+*/
+.center {
   text-align: center;
 }
 
-.site-footer p {
-  margin: 0;
+.icon {
+  font-size: 40px;
+  width: 70px;
+  height: 70px;
+  line-height: 70px;
+  margin: 0 auto 12px auto;
+  background-color: #eaf1ff;
+  border-radius: 50%;
 }
 
+/* ---------- Contact ----------
+   Changes the Contact section:
+   - #contact: adds extra empty space at the bottom of the page
+*/
+#contact {
+  padding-bottom: 60px;
+}
 
-/* ---------- 8. TABLET AND DESKTOP LAYOUT ---------- */
+/* ---------- Mobile view ----------
+   Applies only on screens narrower than 750px (phones):
+   - .nav-box, .links: navbar name and links stack in the centre
+   - .hero: photo moves above the text, everything is centred, smaller spacing
+   - .hero h1: smaller name size
+   - .grid-2, .grid-3: all cards become one column
+   - .container: more scroll space because the navbar is taller on phones
+*/
+@media (max-width: 750px) {
+  .nav-box {
+    flex-direction: column;
+    gap: 8px;
+  }
 
-/* Tablet: screens 700px wide or more */
-@media (min-width: 700px) {
+  .links {
+    text-align: center;
+  }
+
   .hero {
-    padding: 6rem 0 6.5rem;
+    flex-direction: column-reverse;
+    text-align: center;
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
 
   .hero h1 {
-    font-size: 3.5rem;
+    font-size: 34px;
   }
 
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);   /* two columns */
+  .grid-2,
+  .grid-2.wide-left,
+  .grid-3 {
+    grid-template-columns: 1fr;
   }
 
-  .contact-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .section {
-    padding: 5rem 0;
-  }
-}
-
-/* Desktop: screens 960px wide or more */
-@media (min-width: 960px) {
-  .about-layout {
-    grid-template-columns: 1.4fr 1fr;   /* text on the left, facts on the right */
-    align-items: start;
-  }
-
-  .projects-grid {
-    grid-template-columns: repeat(3, 1fr);   /* three columns */
+  .container {
+    scroll-margin-top: 110px;
   }
 }
