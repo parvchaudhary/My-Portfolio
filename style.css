@@ -1,0 +1,414 @@
+/* =========================================================
+   PORTFOLIO STYLES - Chaudhary Parv
+   Sections in this file:
+   1. Colours and basic settings
+   2. Header and navigation
+   3. Hero
+   4. General sections
+   5. About, Skills, What I do
+   6. Project cards
+   7. Contact and footer
+   8. Tablet and desktop layout
+   ========================================================= */
+
+
+/* ---------- 1. COLOURS AND BASIC SETTINGS ---------- */
+
+/* Colours are saved as variables here, so you can change them in one place */
+:root {
+  --navy: #14213d;        /* hero background, headings */
+  --blue: #2446b8;        /* links and accents */
+  --blue-light: #e6ecfa;  /* soft blue for small highlights */
+  --text: #2b3445;        /* normal text */
+  --muted: #5d6779;       /* softer text */
+  --page: #ffffff;        /* page background */
+  --tint: #f3f6fb;        /* background for alternate sections */
+  --line: #dde3ee;        /* thin borders */
+}
+
+/* Makes width and padding easier to work with */
+* {
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling when anchor links are clicked */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Turn off smooth scrolling for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--page);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--blue);
+}
+
+/* Shows a clear outline when using the keyboard (Tab key) */
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Keeps content in the middle with space on the sides */
+.container {
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+
+/* ---------- 2. HEADER AND NAVIGATION ---------- */
+
+.site-header {
+  position: sticky;   /* stays at the top while scrolling */
+  top: 0;
+  z-index: 10;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;            /* links move to the next line on small screens */
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+
+/* ---------- 3. HERO ---------- */
+
+.hero {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 4.5rem 0 5rem;
+}
+
+.hero-intro {
+  margin-bottom: 0.5rem;
+  color: #b9c6e6;
+  font-size: 1.1rem;
+}
+
+.hero h1 {
+  color: #ffffff;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-text {
+  max-width: 34rem;
+  margin: 1.25rem 0 2rem;
+  color: #dbe3f5;
+  font-size: 1.15rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Buttons */
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button-light {
+  background: #ffffff;
+  color: var(--navy);
+}
+
+.button-light:hover {
+  background: var(--blue-light);
+}
+
+.button-outline {
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+
+.button-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Outline colour that is visible on the dark hero background */
+.hero a:focus-visible {
+  outline-color: #ffffff;
+}
+
+
+/* ---------- 4. GENERAL SECTIONS ---------- */
+
+.section {
+  padding: 4rem 0;
+  scroll-margin-top: 4rem;   /* stops the sticky header covering section titles */
+}
+
+/* Alternate background colour to separate sections */
+.section-tint {
+  background: var(--tint);
+}
+
+.section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.section-note {
+  margin-bottom: 2rem;
+  color: var(--muted);
+}
+
+
+/* ---------- 5. ABOUT, SKILLS, WHAT I DO ---------- */
+
+.about-layout {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.about-text {
+  max-width: 38rem;   /* keeps lines easy to read */
+}
+
+/* Quick facts box */
+.facts {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.facts div {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts div:first-child {
+  padding-top: 0;
+}
+
+.facts div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* Skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 28rem;
+}
+
+.skill {
+  padding: 1.5rem 1rem;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--navy);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* What I do list */
+.do-list {
+  max-width: 38rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.do-list li {
+  padding: 1rem 0 1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  margin-bottom: 0.75rem;
+  background: var(--tint);
+  border-radius: 0 8px 8px 0;
+  border-bottom: none;
+}
+
+
+/* ---------- 6. PROJECT CARDS ---------- */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;   /* one column on mobile */
+  gap: 1.25rem;
+}
+
+.card {
+  padding: 1.5rem;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: 12px;
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+
+/* ---------- 7. CONTACT AND FOOTER ---------- */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.contact-item {
+  padding: 1.25rem 1.5rem;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.contact-item h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.contact-item p {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;   /* stops long email text going off the screen */
+}
+
+.site-footer {
+  padding: 1.5rem 0;
+  background: var(--navy);
+  color: #b9c6e6;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+
+/* ---------- 8. TABLET AND DESKTOP LAYOUT ---------- */
+
+/* Tablet: screens 700px wide or more */
+@media (min-width: 700px) {
+  .hero {
+    padding: 6rem 0 6.5rem;
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);   /* two columns */
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section {
+    padding: 5rem 0;
+  }
+}
+
+/* Desktop: screens 960px wide or more */
+@media (min-width: 960px) {
+  .about-layout {
+    grid-template-columns: 1.4fr 1fr;   /* text on the left, facts on the right */
+    align-items: start;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);   /* three columns */
+  }
+}
